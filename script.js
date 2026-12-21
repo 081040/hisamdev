@@ -33,6 +33,13 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 window.addEventListener("hashchange", () => openDetailsForHash(window.location.hash));
 openDetailsForHash(window.location.hash);
 
+const portraitButton = document.querySelector(".portrait-frame");
+portraitButton.addEventListener("click", () => {
+  const zoomed = portraitButton.classList.toggle("is-zoomed");
+  portraitButton.setAttribute("aria-pressed", String(zoomed));
+  portraitButton.setAttribute("aria-label", zoomed ? "Zoom out of portrait" : "Zoom in on portrait");
+});
+
 const themeButtons = document.querySelectorAll("[data-theme-option]");
 const savedTheme = localStorage.getItem("hisamdev-theme");
 const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
