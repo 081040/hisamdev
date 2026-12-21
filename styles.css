@@ -221,3 +221,93 @@ body[data-theme="dark"] .button-primary:hover { color: #10201a; background: #b1d
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.hero { min-height: 690px; padding: 135px 7% 70px; }
+.portfolio-list { padding: 66px 9% 100px; background: var(--paper); }
+.portfolio-list-heading { max-width: 760px; margin: 0 auto 34px; }
+.portfolio-list-heading h2 { margin: 24px 0 8px; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; letter-spacing: -2.5px; }
+.portfolio-list-heading h2 em { color: var(--accent); font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -2px; }
+.portfolio-list-heading > p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.portfolio-accordion-list { max-width: 1000px; display: grid; gap: 14px; margin: 0 auto; }
+.portfolio-accordion {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: border-color .2s, box-shadow .2s;
+}
+.portfolio-accordion[open] { border-color: var(--accent); box-shadow: 0 8px 26px rgba(23, 32, 31, .06); }
+.portfolio-accordion > summary {
+  min-height: 96px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  cursor: pointer;
+  list-style: none;
+}
+.portfolio-accordion > summary::-webkit-details-marker,
+.background-entry > summary::-webkit-details-marker,
+.resume-entry > summary::-webkit-details-marker { display: none; }
+.accordion-number { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+.accordion-copy { display: grid; gap: 6px; }
+.accordion-copy strong { font-size: 16px; }
+.accordion-copy small { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.accordion-icon { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-size: 17px; }
+.portfolio-accordion[open] > summary .accordion-icon { border-color: var(--accent-soft); background: var(--accent-soft); }
+.accordion-content { max-width: 880px; margin: 0 24px 0 82px; padding: 20px 0 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.8; }
+.accordion-content > p:first-child { margin-top: 0; }
+.accordion-content > p:last-child { margin-bottom: 0; }
+.detail-list { margin: 13px 0 18px; padding-left: 19px; }
+.detail-list li { margin: 8px 0; padding-left: 4px; }
+.detail-list li::marker { color: var(--accent); }
+.service-list li { margin: 14px 0; }
+.service-list strong, .service-list span { display: block; }
+.service-list strong { color: var(--ink); }
+.service-list span { margin-top: 3px; }
+.section-intro { margin-bottom: 16px; }
+.resume-entry-list { border-top: 1px solid var(--line); }
+.resume-entry { border-bottom: 1px solid var(--line); }
+.resume-entry > summary { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 14px 2px; cursor: pointer; list-style: none; }
+.resume-entry > summary::after { content: "+"; color: var(--accent); font-size: 17px; }
+.resume-entry[open] > summary::after { content: "−"; }
+.resume-entry > summary > span { display: grid; gap: 3px; }
+.resume-entry > summary strong { color: var(--ink); font-size: 12px; }
+.resume-entry > summary small, .resume-entry time { color: var(--muted); font-size: 10px; }
+.resume-entry > summary time { flex: 0 0 auto; }
+.resume-entry > p { margin: 0 0 15px; font-size: 12px; }
+.background-entry { border-top: 1px solid var(--line); }
+.background-entry > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 2px; color: var(--ink); font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; }
+.background-entry > summary span { color: var(--accent); font-size: 16px; }
+.background-entry[open] > summary span { font-size: 0; }
+.background-entry[open] > summary span::after { content: "−"; font-size: 16px; }
+.background-entry .detail-list { margin-top: 0; font-size: 12px; }
+.contact-content .button { margin: 4px 15px 8px 0; }
+.contact-content .inline-link { margin: 0 0 8px; }
+.contact-email { color: var(--muted); font-size: 10px; }
+
+@media (max-width: 900px) {
+  .hero { padding-right: 5%; padding-left: 5%; }
+}
+
+@media (max-width: 680px) {
+  .hero { min-height: 0; padding: 125px 24px 75px; }
+  .portfolio-list { padding: 56px 24px 75px; }
+  .portfolio-list-heading { margin-bottom: 26px; }
+  .portfolio-list-heading h2 { font-size: 38px; letter-spacing: -1.8px; }
+  .portfolio-accordion-list { gap: 11px; }
+  .portfolio-accordion > summary { min-height: 86px; grid-template-columns: 28px minmax(0, 1fr) 30px; gap: 10px; padding: 15px; }
+  .accordion-copy strong { font-size: 14px; }
+  .accordion-copy small { font-size: 10px; }
+  .accordion-content { margin: 0 15px 0 53px; padding: 16px 0 20px; font-size: 12px; }
+  .resume-entry > summary { align-items: flex-start; }
+  .resume-entry > summary time { max-width: 90px; text-align: right; line-height: 1.5; }
+}
+
+@media (max-width: 390px) {
+  .hero { padding-right: 20px; padding-left: 20px; }
+  .portfolio-list { padding-right: 20px; padding-left: 20px; }
+  .portfolio-accordion > summary { grid-template-columns: 23px minmax(0, 1fr) 28px; gap: 8px; padding: 14px 12px; }
+  .accordion-content { margin-left: 43px; margin-right: 12px; }
+}

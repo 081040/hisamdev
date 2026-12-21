@@ -13,12 +13,25 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
   });
 });
 
-document.querySelectorAll("details").forEach((detail) => {
+document.querySelectorAll(".portfolio-accordion").forEach((detail) => {
   detail.addEventListener("toggle", () => {
-    const icon = detail.querySelector("summary span");
+    const icon = detail.querySelector(".accordion-icon");
     icon.textContent = detail.open ? "−" : "+";
   });
 });
+
+function openDetailsForHash(hash) {
+  if (!hash || hash === "#") return;
+  const target = document.querySelector(hash);
+  if (target && target.tagName === "DETAILS") target.open = true;
+}
+
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", () => openDetailsForHash(link.getAttribute("href")));
+});
+
+window.addEventListener("hashchange", () => openDetailsForHash(window.location.hash));
+openDetailsForHash(window.location.hash);
 
 const themeButtons = document.querySelectorAll("[data-theme-option]");
 const savedTheme = localStorage.getItem("hisamdev-theme");
